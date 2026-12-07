@@ -148,3 +148,5 @@ dmypy.json
 *.Identifier
 
 .DS_Store
+
+/media/

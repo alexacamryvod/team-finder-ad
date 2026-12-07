@@ -9,7 +9,14 @@ TeamFinder — веб-приложение на Django для публикаци
 
 ## Первый запуск
 
-### 1. Создайте виртуальное окружение и установите зависимости
+### 1. Склонируйте репозиторий и перейдите в папку проекта
+
+```bash
+git clone https://github.com/alexacamryvod/team-finder-ad.git
+cd team-finder-ad
+```
+
+### 2. Создайте виртуальное окружение и установите зависимости
 
 macOS / Linux:
 
@@ -23,23 +30,23 @@ Windows:
 
 ```powershell
 py -3.12 -m venv venv
-venv\Scripts\activate
+.\venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 ```
 
-### 2. Настройте переменные окружения
+### 3. Настройте переменные окружения
 
-Скопируйте пример и откройте `.env`:
+Скопируйте пример файла и откройте `.env`:
 
 ```bash
 cp .env_example .env
 ```
 
-Установите `TASK_VERSION=1`, `POSTGRES_HOST=localhost` и `POSTGRES_PORT=5432`. Замените `DJANGO_SECRET_KEY` на собственный секретный ключ. Для локального запуска оставьте `DJANGO_DEBUG=True`.
+Установите `POSTGRES_HOST=localhost` и `POSTGRES_PORT=5432`. Замените `DJANGO_SECRET_KEY` на собственный секретный ключ. Для локального запуска оставьте `DJANGO_DEBUG=True`.
 
 Не публикуйте `.env`: в нём находятся секретный ключ и пароль базы данных.
 
-### 3. Запустите PostgreSQL
+### 4. Запустите PostgreSQL
 
 Убедитесь, что Docker Desktop запущен, затем выполните:
 
@@ -50,7 +57,7 @@ docker compose ps
 
 Контейнер `teamfinder_db` должен быть в состоянии `Up`. Данные PostgreSQL сохраняются в Docker volume `postgres_data` и не удаляются при обычной остановке контейнера.
 
-### 4. Примените миграции и создайте демо-данные
+### 5. Примените миграции и создайте демо-данные
 
 ```bash
 python3 manage.py migrate
@@ -65,13 +72,13 @@ python3 manage.py seed_demo
 python3 manage.py createsuperuser
 ```
 
-### 5. Запустите сайт
+### 6. Запустите сайт
 
 ```bash
 python3 manage.py runserver
 ```
 
-Откройте сайт: <http://127.0.0.1:8000/>
+Откройте [TeamFinder](http://127.0.0.1:8000/).
 
 ## Демо-аккаунты
 
@@ -87,7 +94,7 @@ python3 manage.py runserver
 
 - Регистрация: `/users/register/`
 - Вход: `/users/login/`
-- Список проектов: `/project/list/`
+- Список проектов: `/projects/list/`
 - Список пользователей: `/users/list/`
 - Избранные проекты: `/projects/favorites/`
 - Создание проекта: `/projects/create-project/`
@@ -95,13 +102,3 @@ python3 manage.py runserver
 - Панель администратора: `/admin/`
 
 Для проверки создайте проект, добавьте его в избранное, присоединитесь к проекту под другой учётной записью, отредактируйте профиль и проверьте фильтры списка пользователей.
-
-## Остановка
-
-Остановите сервер разработки сочетанием `Ctrl+C`. Остановите PostgreSQL:
-
-```bash
-docker compose down
-```
-
-Команда не удаляет volume `postgres_data`. Чтобы удалить базу и все сохранённые в ней данные, используйте `docker compose down -v`.

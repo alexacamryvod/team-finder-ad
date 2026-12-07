@@ -1,6 +1,8 @@
 from django.conf import settings
 from django.db import models
 
+from .constants import PROJECT_NAME_MAX_LENGTH
+
 
 class Project(models.Model):
     class Status(models.TextChoices):
@@ -12,11 +14,14 @@ class Project(models.Model):
         on_delete=models.CASCADE,
         related_name="owned_projects",
     )
-    name = models.CharField("Название", max_length=200)
+    name = models.CharField("Название", max_length=PROJECT_NAME_MAX_LENGTH)
     description = models.TextField("Описание", blank=True)
     github_url = models.URLField("Ссылка на GitHub", blank=True)
     status = models.CharField(
-        "Статус", max_length=6, choices=Status.choices, default=Status.OPEN
+        "Статус",
+        max_length=max(len(value) for value, _ in Status.choices),
+        choices=Status.choices,
+        default=Status.OPEN,
     )
     participants = models.ManyToManyField(
         settings.AUTH_USER_MODEL, blank=True, related_name="participated_projects"
@@ -28,7 +33,7 @@ class Project(models.Model):
     updated_at = models.DateTimeField("Обновлено", auto_now=True)
 
     class Meta:
-        ordering = ["-created_at", "-pk"]
+        ordering = ["-created_at"]
 
     def __str__(self):
         return self.name
